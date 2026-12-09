@@ -6,7 +6,7 @@
 
 <img src="./assets/ar/header.svg" width="100%" alt="عبدالله المطيري، مؤسس استوديو إنبيق، يدرس إدارة أنظمة الشبكات ومتدرب عمليات شبكات في هواوي السعودية" />
 
-<a href="https://0iprx.com"><img src="https://img.shields.io/badge/0iprx.com-18191b?style=for-the-badge&logo=googlechrome&logoColor=f4f4f3" alt="الموقع الشخصي" /></a> <a href="https://linkedin.com/in/abdullah-almutiri-921516200"><img src="https://img.shields.io/badge/LinkedIn-18191b?style=for-the-badge&logo=linkedin&logoColor=f4f4f3" alt="LinkedIn" /></a> <a href="https://x.com/0iprx"><img src="https://img.shields.io/badge/@0iprx-18191b?style=for-the-badge&logo=x&logoColor=f4f4f3" alt="X" /></a> <a href="https://discord.com/users/602507284400046080"><img src="https://img.shields.io/badge/Discord-18191b?style=for-the-badge&logo=discord&logoColor=f4f4f3" alt="Discord" /></a> <a href="https://inbiq-resawb.cranl.net"><img src="https://img.shields.io/badge/INBIQ_Studio-e2457a?style=for-the-badge" alt="استوديو إنبيق" /></a>
+<a href="https://0iprx.com"><img src="https://img.shields.io/badge/0iprx.com-18191b?style=for-the-badge&logo=googlechrome&logoColor=f4f4f3" alt="الموقع الشخصي" /></a> <a href="https://linkedin.com/in/abdullah-almutiri-921516200"><img src="https://img.shields.io/badge/LinkedIn-18191b?style=for-the-badge&logo=linkedin&logoColor=f4f4f3" alt="LinkedIn" /></a> <a href="https://x.com/0iprx"><img src="https://img.shields.io/badge/@0iprx-18191b?style=for-the-badge&logo=x&logoColor=f4f4f3" alt="X" /></a> <a href="https://discord.com/users/602507284400046080"><img src="https://img.shields.io/badge/Discord-18191b?style=for-the-badge&logo=discord&logoColor=f4f4f3" alt="Discord" /></a>
 
 <img src="./assets/ar/facts.svg" width="100%" alt="4 سنوات في البرمجة، قرابة 2,100 مستخدم في حرفك صح، 5 تطبيقات ويندوز بنيتها لنفسي، 8 مواقع حية لعملاء" />
 
@@ -44,66 +44,20 @@
 
 ## من أعمالي
 
-<table>
-<tr>
-<td width="96" align="center"><img src="./projects-logos/harfaksah.png" width="64" alt="" /></td>
-<td>
+<a href="https://harfaksah.com"><img src="./assets/ar/work-harfaksah.svg" width="100%" alt="حرفك صح: لعبة كلمات جماعية بالعربي، فيها قرابة 2,100 مستخدم" /></a>
 
-**[حرفك صح](https://harfaksah.com)**<br/>
-لعبة كلمات جماعية بالعربي وبالوقت الحقيقي، مبنية على «إنسان، حيوان، نبات، جماد». فيها قرابة 2,100 مستخدم. غرف مع الأصدقاء، وجولات مباشرة، واللاعبين يراجعون الإجابات مع بعض.
+<a href="https://muvxn.live"><img src="./assets/ar/work-muvxn.svg" width="32.6%" alt="Muvxn Hub: منصة ستريمر مربوطة بـ Kick وديسكورد" /></a> <a href="https://hiddenrp.site"><img src="./assets/ar/work-hiddenrp.svg" width="32.6%" alt="HiddenRP: موقع مجتمع FiveM وبوت الوايت لست" /></a> <a href="https://ultimate-fight-sxi6r9.cranl.net/"><img src="./assets/ar/work-ultimate.svg" width="32.6%" alt="Ultimate Fight: موقع مجتمع FiveM بعدد اللاعبين المباشر" /></a>
 
-</td>
-</tr>
-<tr>
-<td align="center"><img src="./projects-logos/muvxn.webp" width="64" alt="" /></td>
-<td>
+### مواقع ستريمرز
 
-**[Muvxn Hub](https://muvxn.live)**<br/>
-منصة لستريمر مربوطة بـ Kick وديسكورد: حالة البث، والكليبات، ولوحة إدارة للتذاكر وطلبات التقديم.
-
-</td>
-</tr>
-<tr>
-<td align="center"><img src="./projects-logos/hiddenrp.png" width="64" alt="" /></td>
-<td>
-
-**[HiddenRP](https://hiddenrp.site)** و **[Ultimate Fight](https://ultimate-fight-sxi6r9.cranl.net/)**<br/>
-مواقع مجتمعات FiveM مع بوتات ديسكورد: وايت لست ورتب تلقائية لـ HiddenRP، وعدد اللاعبين المباشر من CFX API لـ Ultimate Fight.
-
-</td>
-</tr>
-</table>
-
-**مواقع ستريمرز:** [gene4al](https://gene4al.live) · [ioyazeed](https://ioyazeed.live) · [idiori](https://idiori.live) · [labdullahh](https://labdullahh.live) · [abuhamad0](https://abuhamad0.com)
-
-**بوتات ديسكورد:** تذاكر دعم مع سجل المحادثة، وسجل رقابة، واقتراحات بتصويت بالأزرار، ومتابعة نشاط الإدارة لسيرفرات FiveM.
+<a href="https://gene4al.live"><img src="./assets/streamers/gene4al.svg" width="19.4%" alt="gene4al" /></a> <a href="https://ioyazeed.live"><img src="./assets/streamers/ioyazeed.svg" width="19.4%" alt="ioyazeed" /></a> <a href="https://idiori.live"><img src="./assets/streamers/idiori.svg" width="19.4%" alt="idiori" /></a> <a href="https://labdullahh.live"><img src="./assets/streamers/labdullahh.svg" width="19.4%" alt="labdullahh" /></a> <a href="https://abuhamad0.com"><img src="./assets/streamers/abuhamad0.svg" width="19.4%" alt="abuhamad0" /></a>
 
 <br/>
 
-## الأدوات والتقنيات
+<img src="./assets/ar/bots.svg" width="100%" alt="بوتات ديسكورد: التذاكر، وسجل الرقابة، والاقتراحات، ونشاط الإدارة" />
 
-<p>
-<img src="https://img.shields.io/badge/Node.js-18191b?style=flat-square&logo=nodedotjs&logoColor=f4f4f3" alt="Node.js" />
-<img src="https://img.shields.io/badge/TypeScript-18191b?style=flat-square&logo=typescript&logoColor=f4f4f3" alt="TypeScript" />
-<img src="https://img.shields.io/badge/React-18191b?style=flat-square&logo=react&logoColor=f4f4f3" alt="React" />
-<img src="https://img.shields.io/badge/Express-18191b?style=flat-square&logo=express&logoColor=f4f4f3" alt="Express" />
-<img src="https://img.shields.io/badge/Tailwind-18191b?style=flat-square&logo=tailwindcss&logoColor=f4f4f3" alt="Tailwind CSS" />
-<img src="https://img.shields.io/badge/Electron-18191b?style=flat-square&logo=electron&logoColor=f4f4f3" alt="Electron" />
-<img src="https://img.shields.io/badge/PostgreSQL-18191b?style=flat-square&logo=postgresql&logoColor=f4f4f3" alt="PostgreSQL" />
-<img src="https://img.shields.io/badge/MySQL-18191b?style=flat-square&logo=mysql&logoColor=f4f4f3" alt="MySQL" />
-<img src="https://img.shields.io/badge/Redis-18191b?style=flat-square&logo=redis&logoColor=f4f4f3" alt="Redis" />
-<img src="https://img.shields.io/badge/discord.js-18191b?style=flat-square&logo=discord&logoColor=f4f4f3" alt="discord.js" />
-<img src="https://img.shields.io/badge/FFmpeg-18191b?style=flat-square&logo=ffmpeg&logoColor=f4f4f3" alt="FFmpeg" />
-<img src="https://img.shields.io/badge/Python-18191b?style=flat-square&logo=python&logoColor=f4f4f3" alt="Python" />
-<img src="https://img.shields.io/badge/Linux-18191b?style=flat-square&logo=linux&logoColor=f4f4f3" alt="Linux" />
-<img src="https://img.shields.io/badge/Cloudflare-18191b?style=flat-square&logo=cloudflare&logoColor=f4f4f3" alt="Cloudflare" />
-<img src="https://img.shields.io/badge/Git-18191b?style=flat-square&logo=git&logoColor=f4f4f3" alt="Git" />
-</p>
+<img src="./assets/ar/stack.svg" width="100%" alt="الأدوات والتقنيات مقسّمة: الويب، والبيانات، وسطح المكتب والوسائط، والبوتات، والشبكات" />
 
-<br/>
-
-<div align="center">
-<sub>عندك فكرة موقع أو بوت أو نظام؟ <a href="https://inbiq-resawb.cranl.net">اطلب من إنبيق</a> أو راسلني على <a href="https://discord.com/users/602507284400046080">ديسكورد</a>.</sub>
-</div>
+<a href="https://discord.com/users/602507284400046080"><img src="./assets/ar/cta.svg" width="100%" alt="عندك فكرة موقع أو بوت أو نظام؟ راسلني على ديسكورد" /></a>
 
 </div>

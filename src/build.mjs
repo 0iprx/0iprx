@@ -373,3 +373,183 @@ for (const lang of ['en', 'ar']) {
   }
   console.log('lang buttons 4 files')
 }
+
+// =====================================================================
+// Lower half of the page: selected work, streamer sites, Discord bots, stack, and the closing call to action.
+// Each card is its own image so each one can be its own link in the README.
+// =====================================================================
+const LITE = {
+  en: [font('Zain-Regular-latin.woff2', 400, LATIN), font('Zain-Bold-latin.woff2', 700, LATIN), font('Zain-ExtraBold-latin.woff2', 800, LATIN), font('Zain-Bold-arabic.woff2', 700, ARABIC)].join(''),
+  ar: [font('Zain-Regular-latin.woff2', 400, LATIN), font('Zain-Bold-latin.woff2', 700, LATIN), font('Zain-Regular-arabic.woff2', 400, ARABIC), font('Zain-Bold-arabic.woff2', 700, ARABIC), font('Zain-ExtraBold-arabic.woff2', 800, ARABIC)].join(''),
+  latin: [font('Zain-Regular-latin.woff2', 400, LATIN), font('Zain-Bold-latin.woff2', 700, LATIN)].join(''),
+}
+const logo = n => {
+  const svg = path.join(here, 'logos', n + '.svg'), png = path.join(here, 'logos', n + '.png')
+  return fs.existsSync(svg) ? `data:image/svg+xml;base64,${fs.readFileSync(svg).toString('base64')}` : `data:image/png;base64,${fs.readFileSync(png).toString('base64')}`
+}
+// a small canvas of any width; x is written left to right and mirrored for Arabic
+function box(lang, w, h, label, css = '', fonts = LITE[lang] || LITE.latin, rx = 24) {
+  const ar = lang === 'ar'
+  const X = x => (ar ? w - x : x)
+  const t = (x, y, s, size, weight, fill, extra = '') => `<text x="${X(x)}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}"${ar ? ' direction="rtl"' : ''}${extra}>${esc(s)}</text>`
+  const chips = (x, y, items, size = 16, gap = 8) => { let cx = x; return items.map(s => { const cw = Math.round(advance(s, size)) + 26
+    const out = `<rect x="${ar ? w - cx - cw : cx}" y="${y}" width="${cw}" height="${size + 16}" rx="${(size + 16) / 2}" fill="${C.card2}" stroke="${C.line2}"/><text x="${ar ? w - cx - cw / 2 : cx + cw / 2}" y="${y + size + 3}" font-size="${size}" font-weight="700" fill="${C.mist}" text-anchor="middle"${ar ? ' direction="rtl"' : ''}>${esc(s)}</text>`
+    cx += cw + gap; return out }).join('') }
+  const open = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+<style>${fonts}
+text{font-family:Zain,'Segoe UI',Tahoma,sans-serif}
+${css}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${rx}" fill="${C.bg}" stroke="${C.line}"/>`
+  return { ar, X, t, chips, open, close: '</svg>' }
+}
+const roundImg = (id, href, x, y, s, r) => `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}"/></clipPath><rect x="${x - 1}" y="${y - 1}" width="${s + 2}" height="${s + 2}" rx="${r + 1}" fill="${C.card2}" stroke="${C.line2}"/><image href="${href}" x="${x}" y="${y}" width="${s}" height="${s}" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/>`
+
+const WORK = {
+  en: {
+    harfak: { name: 'Harfak Sah', alt: 'حرفك صح', chip: 'My own product', users: 'users, approximately',
+      d: 'A real-time multiplayer word game in Arabic, built on the classic game of naming a person, an animal, a plant and a thing. Rooms with friends, live rounds, and answers the players review together.',
+      tags: ['React', 'WebSockets', 'Node.js', 'Real-time rooms'], url: 'harfaksah.com' },
+    small: [
+      { id: 'muvxn', logo: 'muvxn', name: 'Muvxn Hub', kind: 'Streamer hub', d: 'Connected to Kick and Discord: live status, clips, and an admin dashboard for tickets and applications.', tags: ['React', 'Express', 'Redis'], url: 'muvxn.live' },
+      { id: 'hiddenrp', logo: 'hiddenrp', name: 'HiddenRP', kind: 'FiveM community', d: 'A site and a Discord bot that whitelist players and give them their roles automatically.', tags: ['FiveM', 'discord.js', 'MySQL'], url: 'hiddenrp.site' },
+      { id: 'ultimate', logo: 'ultimate-fight', name: 'Ultimate Fight', kind: 'FiveM community', d: 'A site and a bot that show live player counts and server status from the CFX API.', tags: ['CFX API', 'discord.js', 'React'], url: '' },
+    ],
+    bots: { title: 'Discord bots', sub: 'Built for streamer communities and FiveM servers',
+      items: [['Support tickets', 'Private channels per request, with full transcripts'], ['Audit log', 'Records role, message and member changes'], ['Suggestions', 'Community ideas with live button voting'], ['Staff activity', 'Tracks staff points and reviews on FiveM servers']] },
+    stack: { title: 'Stack', rows: [['Web', ['Node.js', 'TypeScript', 'React', 'Express', 'Tailwind CSS']], ['Data', ['PostgreSQL', 'MySQL', 'Redis']], ['Desktop and media', ['Electron', 'FFmpeg', 'whisper.cpp', 'electron-updater']], ['Bots', ['discord.js', 'Kick', 'CFX API']], ['Networks and ops', ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'Linux', 'SSH', 'Cloudflare', 'Git', 'Python']]] },
+    cta: { q: 'Have an idea for a site, a bot or a system?', sub: 'Tell me about it on Discord, and I will reply with what it takes.', btn: 'Message me' },
+    streamersTitle: 'Streamer sites',
+  },
+  ar: {
+    harfak: { name: 'حرفك صح', alt: 'Harfak Sah', chip: 'منتج خاص بي', users: 'مستخدم تقريبًا',
+      d: 'لعبة كلمات جماعية بالعربي وبالوقت الحقيقي، مبنية على «إنسان، حيوان، نبات، جماد». غرف مع الأصدقاء، وجولات مباشرة، واللاعبين يراجعون الإجابات مع بعض.',
+      tags: ['React', 'WebSockets', 'Node.js', 'غرف مباشرة'], url: 'harfaksah.com' },
+    small: [
+      { id: 'muvxn', logo: 'muvxn', name: 'Muvxn Hub', kind: 'منصة ستريمر', d: 'مربوطة بـ Kick وديسكورد: حالة البث، والكليبات، ولوحة إدارة للتذاكر وطلبات التقديم.', tags: ['React', 'Express', 'Redis'], url: 'muvxn.live' },
+      { id: 'hiddenrp', logo: 'hiddenrp', name: 'HiddenRP', kind: 'مجتمع FiveM', d: 'موقع وبوت ديسكورد يضيفون اللاعبين للوايت لست ويعطونهم رتبهم تلقائيًا.', tags: ['FiveM', 'discord.js', 'MySQL'], url: 'hiddenrp.site' },
+      { id: 'ultimate', logo: 'ultimate-fight', name: 'Ultimate Fight', kind: 'مجتمع FiveM', d: 'موقع وبوت يعرضون عدد اللاعبين وحالة السيرفر مباشرة من CFX API.', tags: ['CFX API', 'discord.js', 'React'], url: '' },
+    ],
+    bots: { title: 'بوتات ديسكورد', sub: 'مبنية لمجتمعات الستريمرز وسيرفرات FiveM',
+      items: [['تذاكر الدعم', 'قناة خاصة لكل طلب، مع سجل المحادثة كامل'], ['سجل الرقابة', 'يوثّق تغييرات الرتب والرسائل والأعضاء'], ['الاقتراحات', 'أفكار المجتمع مع تصويت مباشر بالأزرار'], ['نشاط الإدارة', 'يتابع نقاط الإدارة وتقييمهم في سيرفرات FiveM']] },
+    stack: { title: 'الأدوات والتقنيات', rows: [['الويب', ['Node.js', 'TypeScript', 'React', 'Express', 'Tailwind CSS']], ['البيانات', ['PostgreSQL', 'MySQL', 'Redis']], ['سطح المكتب والوسائط', ['Electron', 'FFmpeg', 'whisper.cpp', 'electron-updater']], ['البوتات', ['discord.js', 'Kick', 'CFX API']], ['الشبكات والتشغيل', ['TCP/IP', 'DNS', 'DHCP', 'VLAN', 'Linux', 'SSH', 'Cloudflare', 'Git', 'Python']]] },
+    cta: { q: 'عندك فكرة موقع أو بوت أو نظام؟', sub: 'كلمني عنها في ديسكورد، وأرد عليك بوش تحتاج عشان تنبني.', btn: 'راسلني' },
+    streamersTitle: 'مواقع ستريمرز',
+  },
+}
+
+// Harfak Sah, the featured card: letter tiles light up one by one, like a round being played
+function harfak(lang) {
+  const k = WORK[lang].harfak, w = W, h = 344
+  const tiles = ['ح', 'ر', 'ف', 'ك', 'ص', 'ح']
+  const c = box(lang, w, h, `${k.name}. ${k.d}`,
+    `.lt{animation:lt 6s infinite}${tiles.map((_, i) => `.lt${i}{animation-delay:${i}s}`).join('')}
+@keyframes lt{0%,2%{fill:${C.card2};stroke:${C.line2}}5%,15%{fill:${C.rose};stroke:${C.rose}}19%,100%{fill:${C.card2};stroke:${C.line2}}}`, LITE.ar)
+  const lx = c.ar ? w - 56 - 170 : 56
+  const tx = 56 + 170 + 36, textW = 560
+  const gx = c.ar ? 56 : w - 56 - 3 * 86 + 6 // tile grid
+  const dl = wrap(k.d, textW, 20)
+  return `${c.open}
+${roundImg('hl', logo('harfaksah'), lx, 56, 170, 28)}
+${c.t(tx, 92, k.name, 44, 800, C.ink)}
+${c.t(tx, 128, k.alt, 26, 700, C.mist)}
+${dl.map((l, i) => c.t(tx, 170 + i * 28, l, 20, 400, C.mist)).join('\n')}
+${c.chips(tx, 170 + dl.length * 28 + 6, k.tags)}
+<g transform="translate(${c.ar ? w - 56 - 170 : 56} 250)"><path transform="translate(${c.ar ? 160 : 10} 6) scale(1.3)" d="${DROP}" fill="${C.rose}"/>${c.ar
+    ? `<text x="146" y="28" font-size="34" font-weight="800" fill="${C.ink}" direction="rtl">2,100</text><text x="146" y="54" font-size="15" font-weight="400" fill="${C.moss}" direction="rtl">${esc(k.users)}</text>`
+    : `<text x="26" y="28" font-size="34" font-weight="800" fill="${C.ink}">2,100</text><text x="26" y="54" font-size="15" font-weight="400" fill="${C.moss}">${esc(k.users)}</text>`}</g>
+${tiles.map((ch, i) => { const x = gx + (2 - (i % 3)) * 86, y = 70 + Math.floor(i / 3) * 86
+    return `<rect class="lt lt${i}" x="${x}" y="${y}" width="74" height="74" rx="16" fill="${C.card2}" stroke="${C.line2}" stroke-width="2"/><text x="${x + 37}" y="${y + 50}" font-size="36" font-weight="800" fill="${C.ink}" text-anchor="middle">${ch}</text>` }).join('')}
+<text x="${c.ar ? 56 + 3 * 86 - 12 : w - 56 - 6}" y="${h - 40}" font-size="17" font-weight="700" fill="${C.mist}" text-anchor="end">${k.url} ↗</text>
+${c.close}`
+}
+
+// the three smaller project cards, shown side by side
+function smallWork(lang, p) {
+  const w = 400, h = 400, c = box(lang, w, h, `${p.name}. ${p.kind}. ${p.d}`)
+  const dl = wrap(p.d, w - 64, 19)
+  return `${c.open}
+${roundImg('l' + p.id, logo(p.logo), c.ar ? w - 32 - 84 : 32, 32, 84, 20)}
+${c.t(32, 160, p.name, 30, 800, C.ink)}
+${c.t(32, 190, p.kind, 17, 400, C.moss)}
+${dl.map((l, i) => c.t(32, 232 + i * 27, l, 19, 400, C.mist)).join('\n')}
+${c.chips(32, h - 78, p.tags, 15, 6)}
+<text x="${c.ar ? 32 : w - 32}" y="${66}" font-size="15" font-weight="700" fill="${C.moss}" text-anchor="${c.ar ? 'start' : 'end'}">${p.url ? p.url + " ↗" : ""}</text>
+${c.close}`
+}
+
+// one tile per streamer site; names and domains are the same in both languages
+function streamer(name, file, domain) {
+  const w = 240, h = 250, c = box('en', w, h, `${name}, ${domain}`, '', LITE.latin)
+  return `${c.open}
+<clipPath id="s${name}"><circle cx="${w / 2}" cy="96" r="56"/></clipPath>
+<circle cx="${w / 2}" cy="96" r="59" fill="${C.card2}" stroke="${C.line2}" stroke-width="2"/>
+<image href="${logo(file)}" x="${w / 2 - 56}" y="40" width="112" height="112" clip-path="url(#s${name})" preserveAspectRatio="xMidYMid slice"/>
+<text x="${w / 2}" y="190" font-size="24" font-weight="700" fill="${C.ink}" text-anchor="middle">${esc(name)}</text>
+<text x="${w / 2}" y="218" font-size="16" font-weight="400" fill="${C.moss}" text-anchor="middle">${esc(domain)} ↗</text>
+${c.close}`
+}
+
+// Discord bots: four line icons in the INBIQ icon manner (thin ink lines, one rose accent each)
+function bots(lang) {
+  const k = WORK[lang].bots, w = W, h = 372, c = box(lang, w, h, `${k.title}. ${k.items.map(i => i.join(': ')).join('. ')}`,
+    `.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}`)
+  const S = `stroke="${C.ink}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"`
+  const icons = [
+    `<path d="M6 14 H50 V22 A6 6 0 0 0 50 34 V42 H6 V34 A6 6 0 0 0 6 22 Z" ${S}/><line x1="20" y1="14" x2="20" y2="42" stroke="${C.ink}" stroke-width="2.6" stroke-dasharray="3 4"/><circle class="pulse" cx="35" cy="28" r="5" fill="${C.rose}"/>`,
+    `<rect x="8" y="6" width="40" height="46" rx="8" ${S}/><line x1="17" y1="20" x2="39" y2="20" ${S}/><line x1="17" y1="30" x2="33" y2="30" ${S}/><line class="pulse" x1="17" y1="40" x2="37" y2="40" stroke="${C.rose}" stroke-width="3" stroke-linecap="round"/>`,
+    `<rect x="6" y="8" width="44" height="30" rx="8" ${S}/><path d="M16 38 L14 48 L26 38" ${S}/><path class="pulse" d="M21 26 L28 18 L35 26" stroke="${C.rose}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<line x1="8" y1="48" x2="48" y2="48" ${S}/><rect x="12" y="30" width="8" height="18" rx="2" ${S}/><rect x="24" y="20" width="8" height="28" rx="2" ${S}/><rect class="pulse" x="36" y="10" width="8" height="38" rx="2" fill="${C.rose}"/>`,
+  ]
+  const col = (w - 112) / 4
+  return `${c.open}
+${c.t(56, 84, k.title, 40, 800, C.ink)}
+${c.t(56, 118, k.sub, 20, 400, C.moss)}
+${k.items.map(([n, d], i) => { const x = 56 + i * col, cw = col - 16, ix = c.ar ? w - x - 56 - 4 : x + 4
+    const dl = wrap(d, cw - 56, 17)
+    return `<rect x="${c.ar ? w - x - cw : x}" y="146" width="${cw}" height="190" rx="18" fill="${C.card}" stroke="${C.line}"/><g transform="translate(${ix + (c.ar ? -14 : 14)} 162)">${icons[i]}</g>${c.t(x + 22, 250, n, 20, 700, C.ink)}${dl.map((l, j) => c.t(x + 22, 278 + j * 24, l, 16, 400, C.mist)).join('')}` }).join('\n')}
+${c.close}`
+}
+
+// the stack, grouped by what each part is for
+function stack(lang) {
+  const k = WORK[lang].stack, rowH = 54, top = 116, w = W, h = top + k.rows.length * rowH + 30
+  const c = box(lang, w, h, `${k.title}: ${k.rows.map(([g, i]) => `${g}: ${i.join(', ')}`).join('. ')}`)
+  return `${c.open}
+${c.t(56, 84, k.title, 40, 800, C.ink)}
+${k.rows.map(([g, items], i) => { const y = top + i * rowH
+    return `${i ? `<line x1="56" y1="${y - 6}" x2="${w - 56}" y2="${y - 6}" stroke="${C.line}"/>` : ''}<circle cx="${c.X(62)}" cy="${y + 22}" r="4" fill="${C.rose}"/>${c.t(78, y + 28, g, 19, 700, C.ink)}${c.chips(300, y + 6, items, 16, 8)}` }).join('\n')}
+${c.close}`
+}
+
+// the closing call to action: the whole card links to Discord (the INBIQ site is not open to everyone yet)
+function cta(lang) {
+  const k = WORK[lang].cta, w = W, h = 210, c = box(lang, w, h, `${k.q} ${k.sub}`,
+    `.cd{transform-box:fill-box;transform-origin:50% 0;animation:cd 3.2s ease-in-out infinite}@keyframes cd{0%,100%{transform:scale(1)}50%{transform:scale(1.12,1.18)}}`)
+  const bw = Math.round(advance(k.btn, 22)) + 70
+  const bx = c.ar ? 56 : w - 56 - bw
+  return `${c.open}
+${mark('inbiq', c.ar ? w - 56 - 84 : 56, 60, 84)}
+${c.t(170, 96, k.q, 34, 800, C.ink)}
+${wrap(k.sub, 640, 20).map((l, i) => c.t(170, 134 + i * 28, l, 20, 400, C.mist)).join('\n')}
+<rect x="${bx}" y="80" width="${bw}" height="54" rx="27" fill="${C.rosefill || '#cf386b'}"/>
+<text x="${bx + bw / 2}" y="114" font-size="22" font-weight="700" fill="#fff" text-anchor="middle"${c.ar ? ' direction="rtl"' : ''}>${esc(k.btn)}</text>
+${c.close}`
+}
+
+for (const lang of ['en', 'ar']) {
+  const dir = path.join(here, '..', 'assets', lang)
+  fs.writeFileSync(path.join(dir, 'work-harfaksah.svg'), harfak(lang))
+  for (const p of WORK[lang].small) fs.writeFileSync(path.join(dir, `work-${p.id}.svg`), smallWork(lang, p))
+  fs.writeFileSync(path.join(dir, 'bots.svg'), bots(lang))
+  fs.writeFileSync(path.join(dir, 'stack.svg'), stack(lang))
+  fs.writeFileSync(path.join(dir, 'cta.svg'), cta(lang))
+}
+{
+  const dir = path.join(here, '..', 'assets', 'streamers')
+  fs.mkdirSync(dir, { recursive: true })
+  for (const [n, f, d] of [['gene4al', 'gene4al', 'gene4al.live'], ['ioyazeed', 'ioyazeed', 'ioyazeed.live'], ['idiori', 'idiori', 'idiori.live'], ['labdullahh', 'labdullahh', 'labdullahh.live'], ['abuhamad0', 'abuhamad0', 'abuhamad0.com']])
+    fs.writeFileSync(path.join(dir, `${n}.svg`), streamer(n, f, d))
+  console.log('lower half done')
+}
